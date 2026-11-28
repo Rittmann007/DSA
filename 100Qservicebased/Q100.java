@@ -3265,7 +3265,7 @@ int peek(){
     }
 
 //130. Binary Tree Right Side View
-    public List<Integer> rightSideView(TreeNode root) {
+    public List<Integer> rightSideView(TreeNode root) {// here we used a more easy implementation of levelorder traversal
         if (root == null)
             return new ArrayList<>();
         List<Integer> arr = new ArrayList<>();
@@ -3423,6 +3423,23 @@ int peek(){
         }
         return helper(preorder, inorder, arr, 0, inorder.length - 1, h1);
     }    
+
+// heaps
+//135. connect N ropes with minimum cost
+    public static void Nropes(int ropes[]) {
+        PriorityQueue<Integer> p = new PriorityQueue<>();
+        for (int i = 0; i < ropes.length; i++) {
+            p.add(ropes[i]);
+        }
+        int cost = 0;
+        while (p.size() > 1) {
+            int min1 = p.remove();
+            int min2 = p.remove();
+            cost += min1+min2;
+            p.add(min1+min2);
+        }
+        System.out.println("Cost is:"+cost);
+    }        
 
 
         

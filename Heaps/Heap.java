@@ -34,7 +34,7 @@ void heapify(int rootidx){
     int minidx = rootidx;
     
     // find minimum of the three
-    if (leftidx < arr.size() && arr.get(leftidx)<arr.get(minidx)) {
+    if (leftidx < arr.size() && arr.get(leftidx)<arr.get(minidx)) {// with added guard for invalid indices
         minidx = leftidx;
     }
     if (rightidx < arr.size() && arr.get(rightidx)<arr.get(minidx)) {
