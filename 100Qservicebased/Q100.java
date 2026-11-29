@@ -3441,6 +3441,25 @@ int peek(){
         System.out.println("Cost is:"+cost);
     }        
 
+//136. Nearly Sorted (sort a k sorted array) (geeks for geeks)
+    public void nearlySorted(int[] arr, int k) {
+    // code here
+    PriorityQueue<Integer> pq = new PriorityQueue<>();
+    int index = 0;
+    for (int i = 0; i < arr.length; i++) {
+      if (pq.size() <= k) {
+        pq.add(arr[i]); //then just add in the pq
+      } else { // if > k
+        arr[index++] = pq.remove(); // then first remove it and place it in its pos in  the array
+        pq.add(arr[i]);// then add the curr elm in the pq
+      }
+    }
+
+    while (!pq.isEmpty()) {// place the remaining pq elms in the array
+      arr[index++] = pq.remove();
+    }
+  }    
+
 
         
     
