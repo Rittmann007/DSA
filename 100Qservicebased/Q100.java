@@ -3460,6 +3460,36 @@ int peek(){
     }
   }    
 
+//137. Find Median from Data Stream
+    PriorityQueue<Integer> min;
+    PriorityQueue<Integer> max;
+
+    public MedianFinder() {
+        min = new PriorityQueue<>();
+        max = new PriorityQueue<>(Comparator.reverseOrder());
+    }
+    public void addNum(int num) {
+        max.add(num);
+
+        if (min.size() > 0 && max.peek() > min.peek()) {// first check max<=min cond
+            min.add(max.remove());
+        }
+        if (max.size() - min.size() > 1) {// then check size cond
+            min.add(max.remove());
+        } else if (min.size() - max.size() > 1) {
+            max.add(min.remove());
+        }
+    }
+    public double findMedian() {
+        if (max.size() == min.size()) {// then return the mean of two
+            return (double) (max.peek() + min.peek()) / 2;
+        } else if (max.size() > min.size()) {
+            return max.peek();
+        } else {
+            return min.peek();
+        }
+    }  
+
 
         
     
