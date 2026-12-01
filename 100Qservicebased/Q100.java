@@ -3490,6 +3490,47 @@ int peek(){
         }
     }  
 
+//138. Reorganize String
+    public String reorganizeString(String s) {
+        int hash[] = new int[26];
+        // store the freq mapping
+        for (int i = 0; i < s.length(); i++) {
+            hash[s.charAt(i) - 'a']++;
+        }
+
+        // find the max freq letter and its freq
+        int max = 0, letter = 0;
+        for (int i = 0; i < hash.length; i++) {
+            if (hash[i] > max) {
+                max = hash[i];
+                letter = i;
+            }
+        }
+        if (max > (s.length() + 1) / 2)// then we can't have an ans
+            return "";
+        char res[] = new char[s.length()];
+      
+        // put the max freq letter in alternate even pos
+        int idx = 0;
+        while (hash[letter] != 0) {
+            res[idx] = (char) (letter + 'a');
+            hash[letter]--;
+            idx += 2;
+        }
+ 
+        // then put the remaining one by one in alternate odd pos
+        for (int i = 0; i < hash.length; i++) {// for each letter
+            while (hash[i] != 0) {// untill it can be used
+                if (idx > res.length - 1)
+                    idx = 1;
+                res[idx] = (char) (i + 'a');
+                hash[i]--;
+                idx += 2;
+            }
+        }
+        return String.valueOf(res);
+    }    
+
 
         
     
