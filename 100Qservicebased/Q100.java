@@ -3531,7 +3531,47 @@ int peek(){
         return String.valueOf(res);
     }    
 
+//139. Task Scheduler
+    static class pair {
+        int freq;
+        int nextStrTime;
+        pair(int freq, int nextStrTime) {
+            this.freq = freq;
+            this.nextStrTime = nextStrTime;
+        }
+    }
 
+    public int leastInterval(char[] tasks, int n) {
+        HashMap<Character, Integer> h1 = new HashMap<>();
+        for (int i = 0; i < tasks.length; i++) {
+            h1.put(tasks[i], h1.getOrDefault(tasks[i], 0) + 1);
+        }
+        // sort wrt dereasing order of freq
+        PriorityQueue<pair> pq = new PriorityQueue<>((a, b) -> Integer.compare(b.freq, a.freq));
+        for (char k : h1.keySet()) {
+            pq.add(new pair(h1.get(k), 0));
+        }
+        Queue<pair> q1 = new LinkedList<>();
+        int ans = 0;
+        while (!pq.isEmpty() || !q1.isEmpty()) {
+            ans++;
+            if (!pq.isEmpty()) {
+                pair temp = pq.remove();
+                temp.freq--;
+                temp.nextStrTime = ans + n;// can use it next, in this time
+                if (temp.freq > 0) {// if the task is finished,dont add
+                    q1.add(temp);
+                }
+            }
+            if (!q1.isEmpty()) {
+                pair temp = q1.peek();
+                if (temp.nextStrTime <= ans) {// if its time has come for use
+                    pq.add(q1.remove());// add back in the queue
+                }
+            }
+        }
+        return ans;
+    }    
         
     
     public static void main(String[] args) {
