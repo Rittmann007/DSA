@@ -3540,7 +3540,6 @@ int peek(){
             this.nextStrTime = nextStrTime;
         }
     }
-
     public int leastInterval(char[] tasks, int n) {
         HashMap<Character, Integer> h1 = new HashMap<>();
         for (int i = 0; i < tasks.length; i++) {
@@ -3572,6 +3571,31 @@ int peek(){
         }
         return ans;
     }    
+
+//140. Merge k Sorted Lists (already done in linkedlist section)
+    public ListNode mergeKLists(ListNode[] lists) {
+        PriorityQueue<ListNode> pq = new PriorityQueue<>((a, b) -> Integer.compare(a.val, b.val));
+        // first add all the first nodes of each list int the queue
+        for (int i = 0; i < lists.length; i++) {
+            if (lists[i] != null) {
+                pq.add(lists[i]);
+            }
+        }
+        if (pq.isEmpty())
+            return null;
+
+        ListNode head = new ListNode(-1);
+        ListNode temp = head;
+        while (!pq.isEmpty()) {// get the smallest one
+            ListNode smallest = pq.remove();
+            temp.next = smallest;// add to our ans list
+            temp = smallest;
+            if (smallest.next != null) {// then add its next in our queue
+                pq.add(smallest.next);
+            }
+        }
+        return head.next;
+    }
         
     
     public static void main(String[] args) {
