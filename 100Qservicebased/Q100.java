@@ -3609,6 +3609,36 @@ int peek(){
     }
     return true;
   }    
+
+//142. Sort Array by Increasing Frequency
+    public int[] frequencySort(int[] nums) {
+        HashMap<Integer, Integer> h1 = new HashMap<>();
+        for (int i = 0; i < nums.length; i++) {// obtain freq mapping
+            h1.put(nums[i], h1.getOrDefault(nums[i], 0) + 1);
+        }
+        PriorityQueue<Integer> pq = new PriorityQueue<>((a, b) -> {// set the sorting condition wrt requirement
+            int count1 = h1.get(a);
+            int count2 = h1.get(b);
+            if (count1 == count2) {
+                return Integer.compare(b, a);
+            }
+            return Integer.compare(count1, count2);
+        });
+        for (int i : h1.keySet()) {// addthe elms in the heap
+            pq.add(i);
+        }
+        int i = 0;
+        while (i < nums.length) {// and add all the elms in the ans
+            int temp = pq.remove();
+            int freq = h1.get(temp);
+            while (freq > 0) {
+                nums[i] = temp;
+                freq--;
+                i++;
+            }
+        }
+        return nums;
+    }
         
     
     public static void main(String[] args) {
