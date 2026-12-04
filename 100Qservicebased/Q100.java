@@ -3521,7 +3521,7 @@ int peek(){
         // then put the remaining one by one in alternate odd pos
         for (int i = 0; i < hash.length; i++) {// for each letter
             while (hash[i] != 0) {// untill it can be used
-                if (idx > res.length - 1)
+                if (idx > res.length - 1)// max freq letter may not fill all even pos
                     idx = 1;
                 res[idx] = (char) (i + 'a');
                 hash[i]--;
@@ -3596,6 +3596,19 @@ int peek(){
         }
         return head.next;
     }
+
+//141. Check if Array is Max Heap(geeks for geeks)
+    public boolean isMaxHeap(int[] arr) {
+    for (int i = 0; i < arr.length / 2; i++) {// check only non leaf nodes
+      if ((2 * i + 1) < arr.length && arr[i] < arr[(2 * i + 1)]) {//left child
+        return false;
+      }
+      if ((2 * i + 2) < arr.length && arr[i] < arr[(2 * i + 2)]) {//right child
+        return false;
+      }
+    }
+    return true;
+  }    
         
     
     public static void main(String[] args) {
