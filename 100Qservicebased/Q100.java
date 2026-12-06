@@ -3639,6 +3639,36 @@ int peek(){
         }
         return nums;
     }
+
+//143. Kth Smallest Element in a Sorted Matrix
+    public static int LessThanEqualCount(int matrix[][], int k, int target) {
+        int startingRow = matrix.length - 1;
+        int startingCol = 0;
+        int count = 0;
+        while (startingRow >= 0 && startingCol <= matrix[0].length - 1) {
+            if (matrix[startingRow][startingCol] <= target) {
+                count += startingRow + 1;
+                startingCol++;// after getting count in startingCol, move to further cols to search
+            } else {
+                startingRow--;
+            }
+        }
+        return count;
+    }
+    public int kthSmallest(int[][] matrix, int k) {
+        int low = matrix[0][0];
+        int high = matrix[matrix.length - 1][matrix[0].length - 1];
+        while (low <= high) {// lower bound binary search
+            int mid = low + (high - low) / 2;
+            int count = LessThanEqualCount(matrix, k, mid);
+            if (count < k) {
+                low = mid + 1;
+            } else {// we are finding the smallest val such that LessThanEqualCount >= k
+                high = mid - 1;
+            }
+        }
+        return low;// in this approach, low always have our ans
+    }    
         
     
     public static void main(String[] args) {
