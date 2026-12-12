@@ -3692,7 +3692,7 @@ int peek(){
         return ans;
     }    
 
-//145. Number of Islands
+//145. Number of Islands (similar as flood fill)
     public static void helper(char grid[][], int stRow, int stCol) {
         if (stRow < 0 || stCol < 0 || stRow >= grid.length || stCol >= grid[0].length || grid[stRow][stCol] == '0') {
             return;
@@ -3714,6 +3714,26 @@ int peek(){
             }
         }
         return ans;
+    }    
+
+//146. Keys and Rooms
+    public static void helper(List<List<Integer>> rooms, boolean visited[], int src) {// dfs
+        visited[src] = true;
+        for (int i = 0; i < rooms.get(src).size(); i++) {
+            if (!visited[rooms.get(src).get(i)]) {
+                helper(rooms, visited, rooms.get(src).get(i));
+            }
+        }
+    }
+    public boolean canVisitAllRooms(List<List<Integer>> rooms) {
+        boolean visited[] = new boolean[rooms.size()];
+        helper(rooms, visited, 0);
+        for (int i = 0; i < visited.length; i++) {
+            if (!visited[i]) {//if a not visited room found
+                return false;
+            }
+        }
+        return true;
     }    
         
     
