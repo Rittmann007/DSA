@@ -3646,8 +3646,8 @@ int peek(){
         int startingCol = 0;
         int count = 0;
         while (startingRow >= 0 && startingCol <= matrix[0].length - 1) {
-            if (matrix[startingRow][startingCol] <= target) {
-                count += startingRow + 1;
+            if (matrix[startingRow][startingCol] <= target) {// elm found
+                count += startingRow + 1;// increase count
                 startingCol++;// after getting count in startingCol, move to further cols to search
             } else {
                 startingRow--;
@@ -3663,11 +3663,33 @@ int peek(){
             int count = LessThanEqualCount(matrix, k, mid);
             if (count < k) {
                 low = mid + 1;
-            } else {// we are finding the smallest val such that LessThanEqualCount >= k
-                high = mid - 1;
+            } else {// we are finding the smallest val such that LessThanEqualCount >= k, because mid itself may or may not be the smallest
+                high = mid - 1; // try to find a smaller valid answer
             }
         }
         return low;// in this approach, low always have our ans
+    }    
+
+// Graphs
+// see DFS,BFS
+//144. All Paths From Source to Target
+    public static void helper(int[][] graph, int src, List<List<Integer>> ans, List<Integer> temp) {
+        temp.add(src);
+        if (src == graph.length - 1) {
+            ans.add(new ArrayList<>(temp));
+            return;
+        }
+
+        for (int i = 0; i < graph[src].length; i++) {
+            int neighbour = graph[src][i];
+            helper(graph, neighbour, ans, temp);
+            temp.remove(temp.size() - 1);// backtrack for each call
+        }
+    }
+    public List<List<Integer>> allPathsSourceTarget(int[][] graph) {
+        List<List<Integer>> ans = new ArrayList<>();
+        helper(graph, 0, ans, new ArrayList<>());
+        return ans;
     }    
         
     

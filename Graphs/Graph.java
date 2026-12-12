@@ -168,7 +168,7 @@ public class Graph {
             color[i] = -1;// initalize with no color
         }
         java.util.Queue<Integer> q1 = new java.util.LinkedList<>();
-        for (int i = 0; i < graph.length; i++) {
+        for (int i = 0; i < graph.length; i++) {// for components
             if (color[i] == -1) {// bfs continues
                 q1.add(i);
                 color[i] = 0;
