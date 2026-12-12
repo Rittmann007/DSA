@@ -3691,6 +3691,30 @@ int peek(){
         helper(graph, 0, ans, new ArrayList<>());
         return ans;
     }    
+
+//145. Number of Islands
+    public static void helper(char grid[][], int stRow, int stCol) {
+        if (stRow < 0 || stCol < 0 || stRow >= grid.length || stCol >= grid[0].length || grid[stRow][stCol] == '0') {
+            return;
+        }
+        grid[stRow][stCol] = '0';// instead of carrying a visited array, we're filling visited cells with 0
+        helper(grid, stRow, stCol - 1);// left
+        helper(grid, stRow, stCol + 1);// right
+        helper(grid, stRow - 1, stCol);// up
+        helper(grid, stRow + 1, stCol);// down
+    }
+    public int numIslands(char[][] grid) {
+        int ans = 0;
+        for (int i = 0; i < grid.length; i++) {
+            for (int j = 0; j < grid[0].length; j++) {
+                if (grid[i][j] == '1') {// if a starting point found
+                    ans++;
+                    helper(grid, i, j);
+                }
+            }
+        }
+        return ans;
+    }    
         
     
     public static void main(String[] args) {
