@@ -3848,6 +3848,39 @@ int peek(){
         return false;
     }    
 
+//150. Course Schedule
+    public boolean canFinish(int numCourses, int[][] prerequisites) {
+        ArrayList<ArrayList<Integer>> graph = new ArrayList<>();
+        for (int i = 0; i < numCourses; i++) {
+            graph.add(new ArrayList<>());
+        }
+        int indeg[] = new int[numCourses];
+        for (int arr[] : prerequisites) {// make the graph and indeg array
+            graph.get(arr[1]).add(arr[0]);
+            indeg[arr[0]]++;
+        }
+
+        Queue<Integer> q1 = new LinkedList<>();
+        for (int i = 0; i < indeg.length; i++) {
+            if (indeg[i] == 0) {// add all nodes with no prerequisites
+                q1.add(i);
+            }
+        }
+        int ans = 0;
+        while (!q1.isEmpty()) {// run the bfs as kahn's algo
+            int node = q1.remove();
+            ans++;
+            for (int i = 0; i < graph.get(node).size(); i++) {
+                int neighbour = graph.get(node).get(i);
+                indeg[neighbour]--;
+                if (indeg[neighbour] == 0) {
+                    q1.add(neighbour);
+                }
+            }
+        }
+        return ans == numCourses ? true : false;
+    }    
+
 
         
     
