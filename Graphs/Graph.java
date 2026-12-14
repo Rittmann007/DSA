@@ -147,12 +147,12 @@ public class Graph {
         for (int i = 0; i < graph[curr].size(); i++) {
             Edge e = graph[curr].get(i);
             //case 1
-            if (visited[i] && e.dest != parent) {
+            if (visited[e.dest] && e.dest != parent) {
                 return true;
             }
             //case 3
-            if (!visited[i]) {
-                if (cycleutil(graph, e.dest, i, visited)) {
+            if (!visited[e.dest]) {
+                if (cycleutil(graph, e.dest, curr, visited)) {
                     return true;
                 }
             }

@@ -3735,6 +3735,38 @@ int peek(){
         }
         return true;
     }    
+
+//147. Cycle detection(undirected graph)
+    public static boolean cycledec(ArrayList<Edge> graph[]) {// for components
+        boolean visited[] = new boolean[graph.length];
+        for (int i = 0; i < visited.length; i++) {
+            if (!visited[i]) {
+                if (cycleutil(graph, i, -1, visited)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+    public static boolean cycleutil(ArrayList<Edge> graph[], int curr, int parent, boolean visited[]) {
+        visited[curr] = true;
+        for (int i = 0; i < graph[curr].size(); i++) {
+            Edge e = graph[curr].get(i);
+            //case 1
+            if (visited[e.dest] && e.dest != parent) {
+                return true;
+            }
+            //case 3
+            if (!visited[e.dest]) {
+                if (cycleutil(graph, e.dest, curr, visited)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }    
+
+
         
     
     public static void main(String[] args) {
