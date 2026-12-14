@@ -3881,7 +3881,40 @@ int peek(){
         return ans == numCourses ? true : false;
     }    
 
+//151. Course Schedule II / Topological sort
+    public int[] findOrder(int numCourses, int[][] prerequisites) {
+        ArrayList<ArrayList<Integer>> graph = new ArrayList<>();
+        for (int i = 0; i < numCourses; i++) {
+            graph.add(new ArrayList<>());
+        }
+        int indeg[] = new int[numCourses];
+        for (int arr[] : prerequisites) {// make the graph and indeg array
+            graph.get(arr[1]).add(arr[0]);
+            indeg[arr[0]]++;
+        }
 
+        Queue<Integer> q1 = new LinkedList<>();
+        for (int i = 0; i < indeg.length; i++) {
+            if (indeg[i] == 0) {// add all nodes with no prerequisites
+                q1.add(i);
+            }
+        }
+        int ans[] = new int[numCourses];
+        int idx = 0;
+        while (!q1.isEmpty()) {// run the bfs as kahn's algo
+            int node = q1.remove();
+            ans[idx++] = node;
+            for (int i = 0; i < graph.get(node).size(); i++) {
+                int neighbour = graph.get(node).get(i);
+                indeg[neighbour]--;
+                if (indeg[neighbour] == 0) {
+                    q1.add(neighbour);
+                }
+            }
+
+        }
+        return idx == numCourses ? ans : new int[0];
+    }
         
     
     public static void main(String[] args) {
