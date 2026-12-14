@@ -3818,6 +3818,36 @@ int peek(){
         return ans;
     }    
 
+//149. cycle detection (directed graph)
+    public static boolean directedCycle(ArrayList<Edge> graph[]) {
+        boolean visited[] = new boolean[graph.length];
+        boolean stack[] = new boolean[graph.length];
+        for (int i = 0; i < graph.length; i++) {
+            if (!visited[i]) {
+                if (directedCycleutil(graph,visited,stack,i)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }    
+    public static boolean directedCycleutil(ArrayList<Edge> graph[],boolean visited[],boolean stack[],int curr) {
+        visited[curr] = true;
+        stack[curr] = true;// not an actual stack
+        for (int i = 0; i < graph[curr].size(); i++) {
+            Edge e = graph[curr].get(i);
+            // if my next neighbour already exists in stack
+            if (stack[e.dest] == true) {// condt of cycle
+                return true;
+            }
+            else if (!visited[e.dest] && directedCycleutil(graph, visited, stack, e.dest)) {
+                return true;
+            }
+        }
+        stack[curr] = false;// backtrack
+        return false;
+    }    
+
 
         
     
