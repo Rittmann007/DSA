@@ -3766,6 +3766,58 @@ int peek(){
         return false;
     }    
 
+//148. Redundant Connection
+    static class DisjointSet {
+        int n;
+        int parent[];
+        int rank[];
+
+        DisjointSet(int n) {
+            this.n = n;
+            parent = new int[n];
+            rank = new int[n];
+            for (int i = 0; i < n; i++) {
+                parent[i] = i;
+            }
+        }
+
+        int Find(int x) {
+            if (parent[x] == x) {
+                return x;
+            }
+            return parent[x] = Find(parent[x]);// path compression
+        }
+
+        void union(int a, int b) {
+            int parA = Find(a);
+            int parB = Find(b);
+
+            if (rank[parA] == rank[parB]) {
+                parent[parB] = parA;
+                rank[parA]++;
+            } else if (rank[parA] > rank[parB]) {
+                parent[parB] = parA;
+            } else {
+                parent[parA] = parB;
+            }
+        }
+    }
+    public int[] findRedundantConnection(int[][] edges) {
+        DisjointSet ds = new DisjointSet(edges.length + 1);
+        int ans[] = new int[edges[0].length];
+        for (int i = 0; i < edges.length; i++) {
+            int temp[] = edges[i];
+            int parA = ds.Find(temp[0]);
+            int parB = ds.Find(temp[1]);
+            if (parA == parB) {
+                ans = temp;
+            } else {
+                ds.union(parA, parB);
+            }
+        }
+        return ans;
+    }    
+
 
         
     
