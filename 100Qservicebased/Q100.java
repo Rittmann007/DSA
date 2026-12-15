@@ -3809,8 +3809,8 @@ int peek(){
             int temp[] = edges[i];
             int parA = ds.Find(temp[0]);
             int parB = ds.Find(temp[1]);
-            if (parA == parB) {
-                ans = temp;
+            if (parA == parB) {// cycle condition
+                ans = temp;// store the edge
             } else {
                 ds.union(parA, parB);
             }
@@ -3903,7 +3903,7 @@ int peek(){
         int idx = 0;
         while (!q1.isEmpty()) {// run the bfs as kahn's algo
             int node = q1.remove();
-            ans[idx++] = node;
+            ans[idx++] = node;// store the traversal
             for (int i = 0; i < graph.get(node).size(); i++) {
                 int neighbour = graph.get(node).get(i);
                 indeg[neighbour]--;
@@ -3915,6 +3915,68 @@ int peek(){
         }
         return idx == numCourses ? ans : new int[0];
     }
+
+//152. Network Delay Time/ Dijkstra Algo
+    static class Pair {
+        int node;
+        int dSrc;// distance from src
+
+        Pair(int node, int dSrc) {
+            this.node = node;
+            this.dSrc = dSrc;
+        }
+    }
+    static class Edge {
+        int dest;
+        int wt;// distance from immediate parent
+
+        Edge(int dest, int wt) {
+            this.dest = dest;
+            this.wt = wt;
+        }
+    }
+    public int networkDelayTime(int[][] times, int n, int k) {
+        int distances[] = new int[n + 1];
+        boolean visited[] = new boolean[n + 1];
+        // build the graph first
+        ArrayList<ArrayList<Edge>> graph = new ArrayList<>();
+        for (int i = 0; i <= n; i++) {
+            graph.add(new ArrayList<>());
+        }
+        for (int i = 0; i < times.length; i++) {
+            int edge[] = times[i];
+            graph.get(edge[0]).add(new Edge(edge[1], edge[2]));
+        }
+        // then start the main algo
+        PriorityQueue<Pair> pq = new PriorityQueue<>((a, b) -> Integer.compare(a.dSrc, b.dSrc));
+        for (int i = 0; i < distances.length; i++) {
+            if (k != i) {
+                distances[i] = Integer.MAX_VALUE;
+            }
+        }
+        pq.add(new Pair(k, 0));
+        while (!pq.isEmpty()) {
+            Pair p = pq.remove();
+            if (!visited[p.node]) {
+                visited[p.node] = true;
+                for (int i = 0; i < graph.get(p.node).size(); i++) {// for each neighbour
+                    Edge e = graph.get(p.node).get(i);
+                    int neighbour = e.dest;
+                    int weight = e.wt;
+                    if (distances[p.node] + weight < distances[neighbour]) {// relaxation
+                        distances[neighbour] = distances[p.node] + weight;
+                        pq.add(new Pair(neighbour, distances[neighbour]));
+                    }
+                }
+            }
+        }
+
+        int ans = 0;
+        for (int i = 1; i <= n; i++) {// ans is maximum of distances
+            ans = Math.max(ans, distances[i]);
+        }
+        return ans == Integer.MAX_VALUE ? -1 : ans;// if any node is not reachable, return -1
+    }    
         
     
     public static void main(String[] args) {
