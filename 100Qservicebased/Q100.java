@@ -3954,7 +3954,7 @@ int peek(){
                 distances[i] = Integer.MAX_VALUE;
             }
         }
-        pq.add(new Pair(k, 0));
+        pq.add(new Pair(k, 0));// add src first
         while (!pq.isEmpty()) {
             Pair p = pq.remove();
             if (!visited[p.node]) {
@@ -3976,6 +3976,57 @@ int peek(){
             ans = Math.max(ans, distances[i]);
         }
         return ans == Integer.MAX_VALUE ? -1 : ans;// if any node is not reachable, return -1
+    }    
+
+//153. Cheapest Flights Within K Stops
+    static class Pair {
+        int node;
+        int dSrc;// distance from src
+        int stops;
+
+        Pair(int node, int dSrc, int stops) {
+            this.node = node;
+            this.dSrc = dSrc;
+            this.stops = stops;
+        }
+    }
+    public int findCheapestPrice(int n, int[][] flights, int src, int dst, int k) {
+        int distances[] = new int[n];
+        // build the graph first
+        ArrayList<ArrayList<int[]>> graph = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            graph.add(new ArrayList<>());
+        }
+        for (int i = 0; i < flights.length; i++) {
+            int edge[] = flights[i];
+            graph.get(edge[0]).add(new int[] { edge[1], edge[2] });
+        }
+        // then start the main algo
+        Queue<Pair> pq = new LinkedList<>();
+        for (int i = 0; i < distances.length; i++) {
+            if (src != i) {
+                distances[i] = Integer.MAX_VALUE;
+            }
+        }
+        pq.add(new Pair(src, 0, 0));// add src first
+        while (!pq.isEmpty()) {
+            Pair p = pq.remove();
+            if (p.stops > k)// stops should be <= k
+                break;
+            for (int i = 0; i < graph.get(p.node).size(); i++) {// for each neighbour
+                int e[] = graph.get(p.node).get(i);
+                int neighbour = e[0];
+                int weight = e[1];
+                //not distance[u] because here we are not relying on overall shortest path
+                if (p.dSrc + weight < distances[neighbour]) {// relaxation
+                    distances[neighbour] = p.dSrc + weight;
+                    pq.add(new Pair(neighbour, distances[neighbour], p.stops + 1));
+                }
+            }
+
+        }
+
+        return distances[dst] == Integer.MAX_VALUE ? -1 : distances[dst];
     }    
         
     
