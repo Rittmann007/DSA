@@ -4028,6 +4028,27 @@ int peek(){
 
         return distances[dst] == Integer.MAX_VALUE ? -1 : distances[dst];
     }    
+
+//154. Number of Provinces
+    public static void dfs(int graph[][], boolean visited[], int node) {
+        visited[node] = true;
+        for (int i = 0; i < graph.length; i++) {
+            if (graph[node][i] == 1 && visited[i] != true) {// if its my connected neighbour and also not visited
+                dfs(graph, visited, i);
+            }
+        }
+    }
+    public int findCircleNum(int[][] isConnected) {
+        boolean visited[] = new boolean[isConnected.length];
+        int ans = 0;
+        for (int i = 0; i < isConnected.length; i++) {
+            if (!visited[i]) {
+                ans++;
+                dfs(isConnected, visited, i);
+            }
+        }
+        return ans;
+    }    
         
     
     public static void main(String[] args) {
