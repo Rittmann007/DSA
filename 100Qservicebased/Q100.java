@@ -4049,6 +4049,35 @@ int peek(){
         }
         return ans;
     }    
+
+//155. Is Graph Bipartite?
+    public static boolean bfs(int graph[][], int str, int color[]) {
+        Queue<Integer> q1 = new LinkedList<>();
+        color[str] = 1;
+        q1.add(str);
+        while (!q1.isEmpty()) {
+            int node = q1.remove();
+            for (int i = 0; i < graph[node].length; i++) {
+                int neighbour = graph[node][i];
+                if (color[node] == color[neighbour]) {// case 1
+                    return false;
+                } else if (color[neighbour] == 0) {// case 2
+                    color[neighbour] = color[node] == 1 ? 2 : 1;
+                    q1.add(neighbour);
+                }
+            }
+        }
+        return true;
+    }
+    public boolean isBipartite(int[][] graph) {
+        int color[] = new int[graph.length];// 1 and 2 main colors
+        for (int i = 0; i < graph.length; i++) {// graph can have components
+            if (color[i] == 0 && !bfs(graph, i, color)) {
+                return false;
+            }
+        }
+        return true;
+    }
         
     
     public static void main(String[] args) {
