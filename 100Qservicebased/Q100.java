@@ -4078,6 +4078,38 @@ int peek(){
         }
         return true;
     }
+
+//156. Min Cost to Connect All Points
+    public int minCostConnectPoints(int[][] points) {
+        int n = points.length;
+        boolean visited[] = new boolean[n];
+        int[] minDist = new int[n];//stores the cheapest edge found so far that connects node neighbour to the tree you've already built.
+        Arrays.fill(minDist, Integer.MAX_VALUE);
+        // pair class added obj allocation overhead, so we chose array
+        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> Integer.compare(a[1], b[1]));
+
+        pq.add(new int[] { 0, 0 });
+        int mincost = 0;
+        while (!pq.isEmpty()) {
+            int node[] = pq.remove();
+            if (!visited[node[0]]) {
+                visited[node[0]] = true;
+                mincost += node[1];
+                for (int i = 0; i < n; i++) {
+                    if (!visited[i]) {// add in queue, if not alrady visited
+                        int neighbour[] = points[i];
+                        int distance = Math.abs(points[node[0]][0] - neighbour[0])
+                                + Math.abs(points[node[0]][1] - neighbour[1]);
+                        if (distance < minDist[i]) {//is this edge cheaper than the best one I've already seen for neighbour ?
+                            minDist[i] = distance;// update
+                            pq.add(new int[] { i, distance });
+                        }
+                    }
+                }
+            }
+        }
+        return mincost;
+    }    
         
     
     public static void main(String[] args) {
