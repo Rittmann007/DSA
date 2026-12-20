@@ -4110,6 +4110,58 @@ int peek(){
         }
         return mincost;
     }    
+
+//157. Rotting Oranges
+    public int orangesRotting(int[][] grid) {
+        int minute = 0;
+        Queue<int[]> q1 = new LinkedList<>();
+        for (int i = 0; i < grid.length; i++) {
+            for (int j = 0; j < grid[0].length; j++) {// add the initial rotten ones
+                if (grid[i][j] == 2) {
+                    q1.add(new int[] { i, j });
+                }
+            }
+        }
+        q1.add(new int[] { -1, -1 });// and the end marker
+
+        while (!q1.isEmpty()) {
+            int orange[] = q1.remove();
+            if (orange[0] == -1) {// if we hit end marker
+                minute++;
+                if (!q1.isEmpty()) {
+                    q1.add(new int[] { -1, -1 });
+                }
+                continue;
+            }
+            //else
+            if ((orange[0] - 1 >= 0) && (grid[orange[0] - 1][orange[1]] == 1)) {//up
+                grid[orange[0] - 1][orange[1]] = 2;//make it rotten
+                q1.add(new int[] { orange[0] - 1, orange[1] });//and add it in queue
+            }
+            if ((orange[0] + 1 < grid.length) && (grid[orange[0] + 1][orange[1]] == 1)) {//down
+                grid[orange[0] + 1][orange[1]] = 2;
+                q1.add(new int[] { orange[0] + 1, orange[1] });
+            }
+            if ((orange[1] - 1 >= 0) && (grid[orange[0]][orange[1] - 1] == 1)) {//left
+                grid[orange[0]][orange[1] - 1] = 2;
+                q1.add(new int[] { orange[0], orange[1] - 1 });
+            }
+            if ((orange[1] + 1 < grid[0].length) && (grid[orange[0]][orange[1] + 1] == 1)) {//right
+                grid[orange[0]][orange[1] + 1] = 2;
+                q1.add(new int[] { orange[0], orange[1] + 1 });
+            }
+
+        }
+
+        for (int i = 0; i < grid.length; i++) {// if still there is a fresh one
+            for (int j = 0; j < grid[0].length; j++) {
+                if (grid[i][j] == 1) {
+                    return -1;
+                }
+            }
+        }
+        return minute == 0 ? minute : minute - 1;
+    }    
         
     
     public static void main(String[] args) {
