@@ -4162,6 +4162,34 @@ int peek(){
         }
         return minute == 0 ? minute : minute - 1;
     }    
+
+//158. Shortest Path in Binary Matrix
+    public int shortestPathBinaryMatrix(int[][] grid) {
+        int n = grid.length;
+        int m = grid[0].length;
+        if (grid[0][0] != 0 || grid[n - 1][m - 1] != 0) {
+            return -1;
+        }
+        int dist[][] = new int[n][m];
+        //up,down,left,right,up left,up right,down left,down right
+        int directions[][] = { { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 }, { -1, -1 }, { -1, 1 }, { 1, -1 }, { 1, 1 } };
+        Queue<int[]> q1 = new LinkedList<>();
+        q1.add(new int[] { 0, 0 });
+        dist[0][0] = 1;
+        while (!q1.isEmpty()) {
+            int temp[] = q1.remove();
+            for (int dir[] : directions) {
+                int newRow = temp[0] + dir[0];
+                int newCol = temp[1] + dir[1];
+                if (newRow >= 0 && newCol >= 0 && newRow < n && newCol < m     //if neighbour is valid
+                        && grid[newRow][newCol] == 0 && dist[newRow][newCol] == 0) {
+                    q1.add(new int[] { newRow, newCol });
+                    dist[newRow][newCol] = dist[temp[0]][temp[1]] + 1;
+                }
+            }
+        }
+        return dist[n - 1][m - 1] > 0 ? dist[n - 1][m - 1] : -1;// return only if we can reach destination
+    }    
         
     
     public static void main(String[] args) {
