@@ -4166,11 +4166,10 @@ int peek(){
 //158. Shortest Path in Binary Matrix
     public int shortestPathBinaryMatrix(int[][] grid) {
         int n = grid.length;
-        int m = grid[0].length;
-        if (grid[0][0] != 0 || grid[n - 1][m - 1] != 0) {
+        if (grid[0][0] != 0 || grid[n - 1][n - 1] != 0) {
             return -1;
         }
-        int dist[][] = new int[n][m];
+        int dist[][] = new int[n][n];
         //up,down,left,right,up left,up right,down left,down right
         int directions[][] = { { -1, 0 }, { 1, 0 }, { 0, -1 }, { 0, 1 }, { -1, -1 }, { -1, 1 }, { 1, -1 }, { 1, 1 } };
         Queue<int[]> q1 = new LinkedList<>();
@@ -4181,14 +4180,46 @@ int peek(){
             for (int dir[] : directions) {
                 int newRow = temp[0] + dir[0];
                 int newCol = temp[1] + dir[1];
-                if (newRow >= 0 && newCol >= 0 && newRow < n && newCol < m     //if neighbour is valid
+                if (newRow >= 0 && newCol >= 0 && newRow < n && newCol < n     //if neighbour is valid
                         && grid[newRow][newCol] == 0 && dist[newRow][newCol] == 0) {
                     q1.add(new int[] { newRow, newCol });
                     dist[newRow][newCol] = dist[temp[0]][temp[1]] + 1;
                 }
             }
         }
-        return dist[n - 1][m - 1] > 0 ? dist[n - 1][m - 1] : -1;// return only if we can reach destination
+        return dist[n - 1][n - 1] > 0 ? dist[n - 1][n - 1] : -1;// return only if we can reach destination
+    }    
+
+//159. Find if Path Exists in Graph
+    public boolean validPath(int n, int[][] edges, int source, int destination) {
+        ArrayList<Integer> graph[] = new ArrayList[n];
+        boolean visited[] = new boolean[n];
+        for (int i = 0; i < graph.length; i++) {// make the graph
+            graph[i] = new ArrayList<>();
+        }
+        for (int i = 0; i < edges.length; i++) {
+            graph[edges[i][0]].add(edges[i][1]);
+            graph[edges[i][1]].add(edges[i][0]);
+        }
+        //start the bfs
+        Queue<Integer> q = new LinkedList<>();
+        q.add(source);
+        visited[source] = true;
+
+        while (!q.isEmpty()) {
+            int node = q.poll();
+            if (node == destination) {// if we reached destination
+                return true;
+            }
+            for (int next : graph[node]) {
+                if (!visited[next]) {
+                    q.add(next);
+                    visited[next] = true;
+                }
+            }
+        }
+
+        return false;
     }    
         
     
