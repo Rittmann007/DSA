@@ -4221,6 +4221,49 @@ int peek(){
 
         return false;
     }    
+
+//160. Find the City With the Smallest Number of Neighbors at a Threshold Distance
+    public int findTheCity(int n, int[][] edges, int distanceThreshold) {
+        int dist[][] = new int[n][n];
+
+        for (int i = 0; i < n; i++) {// initialize the matrix
+            for (int j = 0; j < n; j++) {
+                dist[i][j] = (i == j) ? 0 : Integer.MAX_VALUE;
+            }
+        }
+        for (int temp[] : edges) {
+            dist[temp[0]][temp[1]] = temp[2];
+            dist[temp[1]][temp[0]] = temp[2];
+        }
+
+        for (int k = 0; k < n; k++) {// do floyd warshall
+            for (int i = 0; i < n; i++) {
+                for (int j = 0; j < n; j++) {
+                    if (dist[i][k] != Integer.MAX_VALUE && dist[k][j] != Integer.MAX_VALUE) {
+                        dist[i][j] = Math.min(dist[i][j], dist[i][k] + dist[k][j]);// adding then can cause intOverflow
+                    }
+
+                }
+            }
+        }
+
+        int arr[] = new int[n];
+        int ans = 0;
+        int connection = Integer.MAX_VALUE;
+        for (int i = 0; i < n; i++) {// calculate node with min connection
+            for (int j = 0; j < n; j++) {
+                if (dist[i][j] > 0 && dist[i][j] <= distanceThreshold) {
+                    arr[i]++;
+                }
+            }
+            if (arr[i] <= connection) {
+                ans = i;
+                connection = arr[i];
+            }
+        }
+
+        return ans;
+    }    
         
     
     public static void main(String[] args) {
